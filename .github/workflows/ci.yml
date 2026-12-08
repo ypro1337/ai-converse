@@ -1,0 +1,30 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            shell: powershell   # Windows PowerShell 5.1
+          - os: windows-latest
+            shell: pwsh
+          - os: ubuntu-latest
+            shell: pwsh
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version
+        run: $PSVersionTable.PSVersion.ToString()
+      - name: Tests
+        run: ./tests/run.ps1
+      - name: Installer dry run
+        run: ./install.ps1 -DryRun -AppHome ./.tmp-home -SkillsDir ./.tmp-skills
