@@ -1,0 +1,7 @@
+# Debates live in ~/.ai-converse/debates, never in this repo. These are backstops.
+session.json
+outbox.json
+last-run.out
+last-run.err
+*.tmp
+debates/

@@ -1,0 +1,7 @@
+# Windows PowerShell 5.1 needs a BOM to read UTF-8 scripts (the .ps1 files carry one). Line endings only here.
+*.ps1 text eol=crlf
+*.md  text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.png binary
