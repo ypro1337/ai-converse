@@ -47,7 +47,7 @@ function ConvertTo-Mutable($v) {
 }
 
 function Read-JsonText([string]$text) {
-  if ($script:IsPS7) { $raw = ConvertFrom-Json -InputObject $text -AsHashtable -Depth 100 }
+  if ($script:IsPS7) { $raw = ConvertFrom-Json -InputObject $text -AsHashtable -Depth 100 -NoEnumerate }   # -NoEnumerate: a one-element top-level array stays an array
   else {
     $ser = New-Object System.Web.Script.Serialization.JavaScriptSerializer
     $ser.MaxJsonLength = [int]::MaxValue
